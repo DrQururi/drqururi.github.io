@@ -87,13 +87,15 @@ function reduceToSingle(n) {
   return n;
 }
 
+// 生年月日 YYYYMMDD の全8桁を足し、1桁になるまで足し続ける。11・22・33が出たらそこで止める（博士方式 2026-11-27。アプリ lib/fortune/numerology.ts と同一）
+// 例: 1999/3/7 → 38 → 11（止める） / 1992/4/17 → 33（止める）
 export function calcLifePath(birthDate) {
   const m = birthDate.getMonth() + 1;
   const d = birthDate.getDate();
   const y = birthDate.getFullYear();
-  const ySum = String(y).split('').reduce((a, c) => a + Number(c), 0);
-  const yReduced = reduceToSingle(ySum);
-  return reduceToSingle(m + d + yReduced);
+  const digits = `${String(y).padStart(4, '0')}${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}`;
+  const sum = digits.split('').reduce((a, c) => a + Number(c), 0);
+  return reduceToSingle(sum);
 }
 
 export const NUMEROLOGY_PERSONALITY = {
